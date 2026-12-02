@@ -1,10 +1,10 @@
-import { pool } from "../database/connection";
+import { knex } from "../database/knex";
 
 class ClienteRepository {
     async getAll(){
         try{
-            const data = await pool.query("SELECT * FROM clientes")
-            return data.rows
+            const data = await knex("clientes").select("*")   /* pool.query("SELECT * FROM clientes") */
+            return data
         }
         catch(error){
             console.log(error)
