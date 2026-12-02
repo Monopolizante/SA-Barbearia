@@ -4,5 +4,6 @@ import {clienteController} from '../controllers/cliente.controller'
 
 export const clienteRouter = Router()
 
-clienteRouter.get("/cliente", clienteController.getAll)
+clienteRouter.get("/", clienteController.getAll)
+clienteRouter.post("/create", clienteController.create)
 
