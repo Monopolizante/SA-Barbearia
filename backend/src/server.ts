@@ -6,11 +6,11 @@ const app = express()
 
 app.use(express.json())
 
-app.use("/cliente/", clienteRouter)
+app.use("/cliente", clienteRouter)
 
 
 
 app.listen(3000, () => {
-    console.log(`Listening on port ${port}`)
+    console.log(`Listening on http://localhost:${port}`)
 })
 
