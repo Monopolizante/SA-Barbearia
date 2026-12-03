@@ -1,7 +1,13 @@
 export interface ClienteInfo {
-    //dados da tabela
+    id_cliente: string,
+    nome_cliente: string,
+    telefone_cliente: string,
+    data_criacao: string,
+    data_nascimento: string
 }
-
 export interface CriarCliente {
-    //dados da tabela
+    nome_cliente: string,
+    telefone_cliente: string,
+    data_criacao: string,
+    data_nascimento: string
 }
