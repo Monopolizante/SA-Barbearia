@@ -1,10 +1,14 @@
 import { clienteRepository } from "../repositories/cliente.repository"
-import {  CriarCliente } from "../types/interface"
+import { ClienteInfo, CriarCliente } from "../types/interface"
 
 class ClienteService {
-    async getAll(){
-        const data = await clienteRepository.getAll()
-        return data
+    async getAll(): Promise<ClienteInfo>{
+        try {
+            const data = await clienteRepository.getAll()
+            return data
+        } catch (error: any) {
+            return error
+        }
     }
     async create(clienteInfo: CriarCliente){
         try {
@@ -12,6 +16,7 @@ class ClienteService {
             return data
         } catch (error) {
             console.log(error)
+            return error
         }
     }
 }
