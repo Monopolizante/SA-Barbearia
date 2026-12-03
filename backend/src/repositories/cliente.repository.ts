@@ -2,9 +2,9 @@ import { knex } from "../database/knex";
 import { ClienteInfo, CriarCliente } from "../types/interface";
 
 class ClienteRepository {
-    async getAll(): Promise<ClienteInfo>{
+    async getAll(): Promise<ClienteInfo[]>{
         try{
-            const [data] = await knex<ClienteInfo>("clientes").select("*")   /* pool.query("SELECT * FROM clientes") */
+            const data = await knex<ClienteInfo>("clientes").select("*")   /* pool.query("SELECT * FROM clientes") */
             return data
         }
         catch(error: any){
@@ -15,7 +15,8 @@ class ClienteRepository {
     async create(criarCliente: CriarCliente){
         try {
             console.log(criarCliente)
-            const [data] = await knex<ClienteInfo>("clientes").insert([])
+            const [data] = await knex<ClienteInfo>("clientes").insert(criarCliente).returning("*")
+            return data
         } catch (error) {
             console.log(error)
         }

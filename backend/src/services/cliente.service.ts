@@ -2,7 +2,7 @@ import { clienteRepository } from "../repositories/cliente.repository"
 import { ClienteInfo, CriarCliente } from "../types/interface"
 
 class ClienteService {
-    async getAll(): Promise<ClienteInfo>{
+    async getAll(): Promise<ClienteInfo[]>{
         try {
             const data = await clienteRepository.getAll()
             return data

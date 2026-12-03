@@ -8,6 +8,5 @@ export interface ClienteInfo {
 export interface CriarCliente {
     nome_cliente: string,
     telefone_cliente: string,
-    data_criacao: string,
     data_nascimento: string
 }
