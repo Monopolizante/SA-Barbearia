@@ -3,14 +3,8 @@ import { ClienteInfo, CriarCliente } from "../types/interface";
 
 class ClienteRepository {
     async getAll(): Promise<ClienteInfo[]>{
-        try{
-            const data = await knex<ClienteInfo>("clientes").select("*")   /* pool.query("SELECT * FROM clientes") */
-            return data
-        }
-        catch(error: any){
-            console.error(error)
-            return error
-        }
+        const data = await knex<ClienteInfo>("clientes").select("*")   /* pool.query("SELECT * FROM clientes") */
+        return data
     }
     async create(criarCliente: CriarCliente){
         try {

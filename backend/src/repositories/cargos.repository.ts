@@ -1,0 +1,10 @@
+import { knex } from "../database/knex";
+
+class CargosRepository{
+    async getAll(){
+            const data = await knex("cargos").select("*")
+            return data
+    }
+}
+
+export const cargosRepository = new CargosRepository()

@@ -4,14 +4,12 @@ import { ClienteInfo, CriarCliente } from '../types/interface'
 
 class ClienteController  {
     async getAll(_req:Request, res:Response){
-        const data = await clienteService.getAll()
-        type typeData = typeof data
-        if ( //adicionar ){
-            console.log(data)
+        try {
+            const data = await clienteService.getAll()
             return res.status(200).json(data)
-            } else {
-                return res.status(500).json({error: data})
-            }
+        } catch (error) {
+            return res.status(500).json(error)
+        }
     }
     async create(req: Request<CriarCliente> , res: Response){
         try {
