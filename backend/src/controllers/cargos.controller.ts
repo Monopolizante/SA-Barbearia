@@ -10,6 +10,7 @@ class CargosController{
             return res.status(500).json(error)
         }
     }
+    async getById()
 }
 
 export const cargosController = new CargosController
