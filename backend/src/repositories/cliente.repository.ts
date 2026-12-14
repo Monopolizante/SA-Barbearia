@@ -7,7 +7,7 @@ class ClienteRepository {
         return data
     }
     async getByName(nome: string): Promise<ClienteInfo>{
-        const data = await knex<ClienteInfo>("cliente").select("*").where({nome_cliente: nome})
+        const data = await knex<ClienteInfo>("clientes").select("*").where({nome_cliente: nome})
         return data[0]
     }
     async create(clienteInfo: CriarCliente): Promise<ClienteInfo>{
