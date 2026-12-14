@@ -5,7 +5,7 @@ CREATE EXTENSION IF NOT EXISTS "uuid-ossp";
 CREATE TABLE IF NOT EXISTS cargos(
     id_cargo UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
     nome_cargo TEXT NOT NULL
-)
+);
 
 CREATE TABLE IF NOT EXISTS clientes (
     id_cliente UUID PRIMARY KEY DEFAULT uuid_generate_v4(),

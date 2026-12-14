@@ -13,6 +13,8 @@
   "description": "",
   "main": "index.js",
   "dependencies": {
+    "@types/bcryptjs": "^2.4.6",
+    "bcryptjs": "^3.0.3",
     "dotenv": "^17.4.2",
     "jsonwebtoken": "^9.0.3",
     "knex": "^3.3.0",

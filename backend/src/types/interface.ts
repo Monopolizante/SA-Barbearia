@@ -15,5 +15,8 @@ export interface ClienteLoginInfo{
 export interface CriarCliente {
     nome_cliente: string,
     telefone_cliente: string,
-    data_nascimento: string
+    data_nascimento: string,
+    senha: string
 }
+
+export type ClientePublico = Omit<ClienteInfo, "senha">
