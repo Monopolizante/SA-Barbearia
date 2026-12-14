@@ -6,6 +6,8 @@ import "dotenv/config"
 export interface authInterface {
     id_cliente: string
     nome_cliente: string
+    id_cargo?: string | null
+    nome_cargo?: string | null
 }
 
 export interface payloadJWT extends Request {
@@ -35,10 +37,20 @@ export const ValidarLogin = (req: payloadJWT, res: Response, next:NextFunction) 
         return next()
         
     } catch {
-        return res.status(401).json({ message: "Token inválido" })
+        return res.status(401).json({ message: "Token inválido ou expirado" })
     }
 
 
+}
+
+export const AutorizarCargos = (...cargosPermitidos: string[]) => {
+    return (req: payloadJWT, res: Response, next: NextFunction) => {
+        const cargo = req.user?.nome_cargo
+        if (!cargo || !cargosPermitidos.includes(cargo)) {
+            return res.status(403).json({ message: "Você não tem permissão para esta operação" })
+        }
+        return next()
+    }
 }
 
 export default ValidarLogin

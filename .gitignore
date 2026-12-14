@@ -1,8 +1,8 @@
-# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+# See https://help.github.com/articles/ignoring-html-for-more-about-installing-npm-packages .
 
 # dependencies
-/node_modules
-/.pnp
+node_modules/
+.pnp
 .pnp.js
 
 # testing
@@ -10,10 +10,13 @@
 
 # next.js
 /.next/
-/out/
+out/
 
 # production
 /build
+backend/dist/
+frontend/dist/
+lp/dist/
 
 # misc
 .DS_Store
