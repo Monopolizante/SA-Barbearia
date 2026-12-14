@@ -1,6 +1,6 @@
 import express, {Request, Response} from 'express'
-import { clienteRouter } from './routes/cliente.route'
-import { cargosRouter } from './routes/cargos.route'
+import { clienteRouter } from './routes/cliente.route.js'
+import { cargosRouter } from './routes/cargos.route.js'
 import "dotenv/config"
 const port = 3000
 const app = express()

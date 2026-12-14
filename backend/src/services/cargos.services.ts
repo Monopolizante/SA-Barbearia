@@ -1,4 +1,4 @@
-import { cargosRepository } from "../repositories/cargos.repository"
+import { cargosRepository } from "../repositories/cargos.repository.js"
 
 
 class CargosServices{

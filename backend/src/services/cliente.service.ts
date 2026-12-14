@@ -1,6 +1,6 @@
 import jwt from "jsonwebtoken"
-import { clienteRepository } from "../repositories/cliente.repository"
-import { ClienteInfo, ClienteLoginInfo, CriarCliente } from "../types/interface"
+import { clienteRepository } from "../repositories/cliente.repository.js"
+import { ClienteInfo, ClienteLoginInfo, CriarCliente } from "../types/interface.js"
 import "dotenv/config"
 
 class ClienteService {
@@ -8,12 +8,15 @@ class ClienteService {
             const data = await clienteRepository.getAll()
             return data
     }
-    async login(loginInfo: ClienteLoginInfo): Promise<ClienteInfo>{
+    async login(loginInfo: ClienteLoginInfo): Promise<string>{
         const data = await clienteRepository.getByName(loginInfo.nome_cliente)
         if(!data){
                 throw new Error ("Usuário não encontrado no banco de dados")
         }
         const CHAVE_SECRETA = process.env.CHAVE_SECRETA
+        if (!CHAVE_SECRETA) {
+            throw new Error("Chave não configurada")
+        }
         const token = jwt.sign(data, CHAVE_SECRETA, {expiresIn: "3h"}) 
         return token
     }

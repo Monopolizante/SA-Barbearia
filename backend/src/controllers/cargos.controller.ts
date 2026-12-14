@@ -1,5 +1,5 @@
 import { type Request, type Response } from "express"
-import { cargosServices } from "../services/cargos.services"
+import { cargosServices } from "../services/cargos.services.js"
 
 class CargosController{
     async getAll(_req: Request, res: Response){

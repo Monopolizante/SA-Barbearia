@@ -1,13 +1,13 @@
 {
     "compilerOptions": {
-        "target": "es2022",
-        "module": "nodenext",
-        "moduleResolution": "nodenext",
+        "target": "ES2022",
+        "module": "NodeNext",
+        "moduleResolution": "NodeNext",
         "rootDir": "src",
         "outDir": "dist",
         "strict": true,
         "esModuleInterop": true,
-        "skibLibCheack": true
+        "skipLibCheck": true
     },
     "include": ["src"]
 }

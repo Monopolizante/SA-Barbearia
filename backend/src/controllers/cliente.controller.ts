@@ -1,6 +1,6 @@
-import { clienteService} from '../services/cliente.service'
+import { clienteService} from '../services/cliente.service.js'
 import { type Request, type Response } from 'express'
-import { ClienteInfo, ClienteLoginInfo, CriarCliente } from '../types/interface'
+import { ClienteLoginInfo, CriarCliente } from '../types/interface.js'
 
 class ClienteController  {
     async getAll(_req:Request, res:Response){
@@ -11,7 +11,7 @@ class ClienteController  {
             return res.status(500).json(error)
         }
     }
-    async login(req: Request<ClienteLoginInfo>, res: Response){
+    async login(req: Request<Record<string, never>, unknown, ClienteLoginInfo>, res: Response){
         try {
             const loginInfo = req.body
             console.log(loginInfo)
@@ -21,7 +21,7 @@ class ClienteController  {
             return res.status(500).json(error)
         }
     }
-    async create(req: Request<CriarCliente>, res: Response){
+    async create(req: Request<Record<string, never>, unknown, CriarCliente>, res: Response){
         try {
             const createInfo = req.body
             const data = await clienteService.create(createInfo)

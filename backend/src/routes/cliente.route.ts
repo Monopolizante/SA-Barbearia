@@ -1,7 +1,6 @@
-import express, {Router, type Response, type Request} from 'express'
-import { clienteService} from '../services/cliente.service'
-import {clienteController} from '../controllers/cliente.controller'
-import { ValidarLogin } from '../middleware/auth.middleware';
+import { Router } from 'express'
+import { clienteController } from '../controllers/cliente.controller.js'
+import { ValidarLogin } from '../middleware/auth.middleware.js';
 
 export const clienteRouter = Router()
 

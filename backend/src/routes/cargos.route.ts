@@ -1,5 +1,5 @@
 import { Router } from "express";
-import { cargosController } from "../controllers/cargos.controller";
+import { cargosController } from "../controllers/cargos.controller.js";
 
 export const cargosRouter = Router()
 
