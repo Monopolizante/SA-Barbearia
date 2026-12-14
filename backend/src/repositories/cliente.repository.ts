@@ -6,10 +6,17 @@ class ClienteRepository {
         const data = await knex<ClienteInfo>("clientes").select("*")   /* pool.query("SELECT * FROM clientes") */
         return data
     }
-    async create(criarCliente: CriarCliente){
+    async getByName(nome: string): Promise<ClienteInfo>{
+        const data = await knex<ClienteInfo>("cliente").select("*").where({nome_cliente: nome})
+        return data[0]
+    }
+    async create(clienteInfo: CriarCliente){
         try {
-            console.log(criarCliente)
-            const [data] = await knex<ClienteInfo>("clientes").insert(criarCliente).returning("*")
+            console.log(clienteInfo)
+            const [data] = await knex<ClienteInfo>("clientes").insert(clienteInfo).returning("*")
+            if(!data){
+                throw new Error("Erro no banco de dados")
+            }
             return data
         } catch (error) {
             console.log(error)
