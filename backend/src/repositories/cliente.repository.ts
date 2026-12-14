@@ -1,20 +1,29 @@
 import { knex } from "../database/knex";
-import { ClienteInfo, CriarCliente } from "../types/interface";
+import { ClienteAuth, ClienteInfo, CriarClienteDB } from "../types/interface";
+
+// Colunas que podem sair na API. senha_hash fica de fora de propósito.
+const COLUNAS_PUBLICAS = [
+    "id_cliente",
+    "nome_cliente",
+    "telefone_cliente",
+    "email_cliente",
+    "data_criacao",
+    "data_nascimento"
+]
 
 class ClienteRepository {
-    async getAll(): Promise<ClienteInfo[]>{
-        const data = await knex<ClienteInfo>("clientes").select("*")   /* pool.query("SELECT * FROM clientes") */
-        return data
-    }
-    async create(criarCliente: CriarCliente){
-        try {
-            console.log(criarCliente)
-            const [data] = await knex<ClienteInfo>("clientes").insert(criarCliente).returning("*")
-            return data
-        } catch (error) {
-            console.log(error)
-        }
+    async getAll(): Promise<ClienteInfo[]> {
+        return knex<ClienteInfo>("clientes").select(COLUNAS_PUBLICAS)
     }
 
+    // Usado só no login: precisa do senha_hash para conferir a senha
+    async getByEmail(email: string): Promise<ClienteAuth | undefined> {
+        return knex<ClienteAuth>("clientes").where({ email_cliente: email }).first()
+    }
+
+    async create(cliente: CriarClienteDB): Promise<ClienteInfo> {
+        const [data] = await knex("clientes").insert(cliente).returning(COLUNAS_PUBLICAS)
+        return data
+    }
 }
 export const clienteRepository = new ClienteRepository()
