@@ -1,121 +1,85 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
 import './App.css'
 
 function App() {
-  const [count, setCount] = useState(0)
-
   return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.tsx</code> and save to test <code>HMR</code>
+    <main>
+      <header className="header">
+        <a className="brand" href="#inicio" aria-label="Barbearia Studio - inicio">
+          <span className="brand-mark">BS</span>
+          <span>Barbearia Studio</span>
+        </a>
+        <nav aria-label="Navegacao principal">
+          <a href="#servicos">Servicos</a>
+          <a href="#sobre">Sobre</a>
+          <a href="#contato">Contato</a>
+        </nav>
+      </header>
+
+      <section className="hero" id="inicio">
+        <div className="hero-content">
+          <p className="eyebrow">Estilo, cuidado e atitude</p>
+          <h1>Seu visual em boas mãos.</h1>
+          <p className="hero-text">
+            Cortes modernos, barba alinhada e atendimento feito para você.
           </p>
+          <a className="button" href="#contato">Agendar horário</a>
         </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
-
-      <div className="ticks"></div>
-
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
+        <div className="hero-card" aria-label="Horario de funcionamento">
+          <span>Aberto hoje</span>
+          <strong>09:00 — 20:00</strong>
+          <small>Atendimento com hora marcada</small>
         </div>
       </section>
 
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
+      <section className="section" id="servicos">
+        <p className="eyebrow">O que fazemos</p>
+        <h2>Nossos serviços</h2>
+        <div className="services">
+          <article>
+            <span>01</span>
+            <h3>Corte masculino</h3>
+            <p>Estilo atual, acabamento preciso e orientação sobre cuidado.</p>
+          </article>
+          <article>
+            <span>02</span>
+            <h3>Barba</h3>
+            <p>Modelagem, alinhamento e acabamento com toalha quente.</p>
+          </article>
+          <article>
+            <span>03</span>
+            <h3>Corte + barba</h3>
+            <p>O combo completo para renovar o visual em uma única visita.</p>
+          </article>
+        </div>
+      </section>
+
+      <section className="section about" id="sobre">
+        <div>
+          <p className="eyebrow">Nossa essência</p>
+          <h2>Tradição com um toque moderno.</h2>
+        </div>
+        <p>
+          Um espaço para cuidar do visual com profissionalismo, conforto e
+          atenção aos detalhes. Aqui, cada cliente recebe um atendimento
+          personalizado.
+        </p>
+      </section>
+
+      <section className="cta" id="contato">
+        <div>
+          <p className="eyebrow">Pronto para renovar o visual?</p>
+          <h2>Agende seu horário</h2>
+        </div>
+        <a className="button button-light" href="https://wa.me/5500000000000">
+          Falar no WhatsApp
+        </a>
+      </section>
+
+      <footer>
+        <p>Barbearia Studio</p>
+        <p>Segunda a sábado • 09:00 às 20:00</p>
+      </footer>
+    </main>
   )
 }
 
